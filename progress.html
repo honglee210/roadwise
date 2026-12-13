@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROADWISE - Tiến bộ của tôi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="progress.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Header -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M7 3L4 21" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M17 3L20 21" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M12 5V8M12 11V14M12 17V20" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="brand-name">ROADWISE</span>
+      </div>
+
+      <div class="header-title">
+        <span class="title-icon" aria-hidden="true">📊</span>
+        <h1>TIẾN BỘ CỦA TÔI</h1>
+      </div>
+
+      <div class="header-note">Dữ liệu minh họa</div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Row: Readiness Ring + 3 Skill Cards -->
+      <section class="overview-grid" aria-label="Tổng quan kỹ năng">
+        <!-- Circular Progress -->
+        <div class="readiness-box">
+          <div class="ring-container">
+            <svg class="progress-ring" width="188" height="188" viewBox="0 0 188 188">
+              <circle
+                class="ring-track"
+                cx="94"
+                cy="94"
+                r="78"
+                stroke-width="14"
+                fill="none"
+              />
+              <circle
+                id="readinessCircle"
+                class="ring-fill"
+                cx="94"
+                cy="94"
+                r="78"
+                stroke-width="14"
+                fill="none"
+                stroke-linecap="round"
+                transform="rotate(-90 94 94)"
+              />
+            </svg>
+            <div class="ring-center">
+              <div class="ring-percent" id="overallPercent">82%</div>
+              <div class="ring-subtext">SẴN SÀNG HƠN MỖI NGÀY</div>
+            </div>
+          </div>
+          <div class="readiness-label">Mức độ sẵn sàng</div>
+        </div>
+
+        <!-- Skill Cards -->
+        <div class="skills-grid">
+          <!-- Card 1 -->
+          <article class="skill-card active" data-skill="hazard" tabindex="0" role="button" aria-pressed="true">
+            <div class="skill-top-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M2 12C4.5 7.5 8 5.5 12 5.5C16 5.5 19.5 7.5 22 12C19.5 16.5 16 18.5 12 18.5C8 18.5 4.5 16.5 2 12Z" stroke="#2563EB" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="3" stroke="#2563EB" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <div class="skill-name">
+              <span class="mini-emoji">👁️</span>
+              <span>Nhận diện nguy cơ</span>
+            </div>
+            <div class="skill-value" data-target="82">82%</div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target-width: 82%"></div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="skill-card" data-skill="reflex" tabindex="0" role="button" aria-pressed="false">
+            <div class="skill-top-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M13 2L4 14H12L11 22L20 10H12L13 2Z" stroke="#2563EB" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="skill-name">
+              <span class="mini-emoji">⚡</span>
+              <span>Phản xạ</span>
+            </div>
+            <div class="skill-value" data-target="76">76%</div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target-width: 76%"></div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="skill-card" data-skill="decision" tabindex="0" role="button" aria-pressed="false">
+            <div class="skill-top-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L19 6V11.5C19 16.2 15.9 20.1 12 21.5C8.1 20.1 5 16.2 5 11.5V6L12 3Z" stroke="#2563EB" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M9 12L11 14L15 10" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="skill-name">
+              <span class="mini-emoji">🛡️</span>
+              <span>Lựa chọn an toàn</span>
+            </div>
+            <div class="skill-value" data-target="89">89%</div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target-width: 89%"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Middle Section: Before / After Comparison -->
+      <section class="comparison-card" aria-label="So sánh tiến bộ trước và sau">
+        <div class="comparison-header">
+          <div>
+            <h2>Bạn đã tiến bộ như thế nào?</h2>
+            <p class="comparison-subtitle" id="comparisonSkillTitle">Nhận diện nguy cơ</p>
+          </div>
+          <span class="demo-badge">MINH HỌA</span>
+        </div>
+
+        <div class="comparison-rows">
+          <div class="comp-row">
+            <span class="comp-label">Trước</span>
+            <div class="comp-track">
+              <div class="comp-fill comp-before" id="beforeBar" style="width: 55%"></div>
+            </div>
+            <span class="comp-percent comp-before-text" id="beforeText">55%</span>
+          </div>
+
+          <div class="comp-row">
+            <span class="comp-label">Sau</span>
+            <div class="comp-track">
+              <div class="comp-fill comp-after" id="afterBar" style="width: 85%"></div>
+            </div>
+            <span class="comp-percent comp-after-text" id="afterText">85%</span>
+          </div>
+        </div>
+
+        <p class="comparison-footnote">
+          Các con số trong prototype hiện tại chỉ là số minh họa.
+        </p>
+      </section>
+
+      <!-- Bottom Banner: Scenario Progress -->
+      <section class="scenario-banner" aria-label="Tiến độ tình huống">
+        <div class="scenario-info">
+          <div class="scenario-heading">
+            <span aria-hidden="true">🎉</span>
+            <h3 id="scenarioTitle">Bạn đã hoàn thành 12/15 tình huống</h3>
+          </div>
+          <p class="scenario-desc" id="scenarioDesc">
+            Tiến độ tình huống · tiếp tục luyện để vững vàng hơn trên đường.
+          </p>
+        </div>
+
+        <button type="button" class="cta-btn" id="continueBtn">
+          <span>LUYỆN TIẾP</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bottom-footer">
+      <span>ROADWISE / AN TOÀN TRÊN MỖI HÀNH TRÌNH</span>
+      <span>TIẾN BỘ / KỸ NĂNG CỦA BẠN</span>
+    </footer>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="progress.js"></script>
+</body>
+</html>

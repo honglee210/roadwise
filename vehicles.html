@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROADWISE - Chọn phương tiện</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="vehicles.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="vh-header">
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+            <img src="logoroadwise.png" alt="ROADWISE Logo" class="logo-img">
+            <span class="logo-text">ROADWISE</span>
+        </div>
+        <div class="step-indicator">
+            <span class="step-text">01 / 05</span>
+            <div class="progress-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="vh-main">
+        <div class="vh-title-box">
+            <p class="vh-subtitle">HÀNH TRÌNH CỦA BẠN</p>
+            <h1 class="vh-title">Bạn thường đến trường bằng phương tiện nào?</h1>
+            <p class="vh-desc">Chọn phương tiện bạn sử dụng thường xuyên nhất.</p>
+        </div>
+
+        <!-- Grid 4 loại phương tiện -->
+        <div class="vehicles-grid">
+            <div class="vehicle-card" onclick="selectVehicle(this)">
+                <div class="vehicle-icon-bg">🚲</div>
+                <div class="vehicle-name">🚲 Xe đạp</div>
+            </div>
+
+            <div class="vehicle-card" onclick="selectVehicle(this)">
+                <div class="vehicle-icon-bg">⚡</div>
+                <div class="vehicle-name">⚡ Xe đạp điện</div>
+            </div>
+
+            <div class="vehicle-card" onclick="selectVehicle(this)">
+                <div class="vehicle-icon-bg">🛵</div>
+                <div class="vehicle-name">🛵 Xe máy điện</div>
+            </div>
+
+            <div class="vehicle-card" onclick="selectVehicle(this)">
+                <div class="vehicle-icon-bg">🏍️</div>
+                <div class="vehicle-name">🏍️ Xe gắn máy</div>
+            </div>
+        </div>
+
+        <!-- Action Area -->
+        <div class="vh-action-box">
+            <button class="btn-next disabled" id="nextBtn" onclick="goToDashboard()">TIẾP TỤC &rarr;</button>
+            <p class="vh-hint">Chọn một phương tiện để tiếp tục</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="vh-footer">
+        <div>ROADWISE / AN TOÀN TRÊN MỖI HÀNH TRÌNH</div>
+        <div>LÀM QUEN / PHƯƠNG TIỆN</div>
+    </footer>
+
+    <!-- Script điều khiển -->
+    <script src="vehicles.js"></script>
+</body>
+</html>

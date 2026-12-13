@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROADWISE - An toàn trên mỗi hành trình</title>
+    <!-- Import Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="logo-box" onclick="window.location.href='login.html'">
+            <img src="logoroadwise.png" alt="ROADWISE" class="logo-img" onerror="this.style.display='none'">
+            <span class="logo-text">ROADWISE</span>
+        </div>
+        <nav class="nav-menu">
+            <a href="#" onclick="window.location.href='login.html'">Giới thiệu</a>
+            <a href="#" onclick="window.location.href='login.html'">Cách hoạt động</a>
+            <a href="#" onclick="window.location.href='login.html'">Về dự án</a>
+        </nav>
+        <button class="btn-primary" onclick="window.location.href='login.html'">Bắt đầu</button>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="hero-container">
+        <!-- Cột Trái: Tiêu đề & Giới thiệu -->
+        <div class="hero-left">
+            <p class="hero-tag">HỌC TỪ TÌNH HUỐNG. TỰ TIN TRÊN ĐƯỜNG.</p>
+            <h1 class="hero-title">Không chỉ biết luật.<br>Biết cách xử lý.</h1>
+            <p class="hero-desc">
+                ROADWISE giúp học sinh rèn luyện khả năng nhận diện và xử lý các tình huống giao thông thông qua mô phỏng tương tác.
+            </p>
+            <div class="hero-actions">
+                <button class="btn-primary btn-large" onclick="window.location.href='login.html'">
+                    BẮT ĐẦU TRẢI NGHIỆM &rarr;
+                </button>
+            </div>
+        </div>
+
+        <!-- Cột Phải: Khung Mô Phỏng Tình Huống -->
+        <div class="hero-right" onclick="window.location.href='login.html'">
+            <div class="card-box">
+                <div class="card-head">
+                    <div>
+                        <span class="card-subtitle">THỬ MỘT TÌNH HUỐNG</span>
+                        <h3 class="card-title">5 giây để quyết định</h3>
+                    </div>
+                    <div class="card-timer"><span>05</span></div>
+                </div>
+                <div class="card-media">
+                    <img src="schoolgatestreet.png" alt="Ô tô dừng sát lề đường" class="sim-img">
+                </div>
+
+                <div class="card-foot">
+                    <span>Bạn sẽ xử lý thế nào?</span>
+                    <span class="arrow-icon">&rarr;</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 3 Thẻ Ô Tính Năng Trắng Bo Góc Bên Dưới -->
+    <section class="features-container">
+        <div class="feature-card" onclick="window.location.href='login.html'">
+            <div class="feature-icon">🧠</div>
+            <div class="feature-text">
+                <h4>HIỂU</h4>
+                <p>Học qua tình huống</p>
+            </div>
+        </div>
+
+        <div class="feature-card" onclick="window.location.href='login.html'">
+            <div class="feature-icon">⚡</div>
+            <div class="feature-text">
+                <h4>PHẢN XẠ</h4>
+                <p>Ra quyết định trong thời gian thực</p>
+            </div>
+        </div>
+
+        <div class="feature-card" onclick="window.location.href='login.html'">
+            <div class="feature-icon">🚗</div>
+            <div class="feature-text">
+                <h4>THỰC HÀNH</h4>
+                <p>Gắn với hành trình đến trường</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-bar">
+        <span>ROADWISE / AN TOÀN TRÊN MỖI HÀNH TRÌNH</span>
+        <span onclick="window.location.href='login.html'" style="cursor: pointer;">BẮT ĐẦU HÀNH TRÌNH</span>
+    </footer>
+
+</body>
+</html>

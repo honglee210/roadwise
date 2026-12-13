@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROADWISE - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="dash-header">
+        <div class="logo-box" onclick="window.location.href='index.html'">
+            <img src="logoroadwise.png" alt="ROADWISE" class="logo-img" onerror="this.style.display='none'">
+            <span class="logo-text">ROADWISE</span>
+        </div>
+        <div class="user-profile">
+            <span class="notification-icon">🔔</span>
+            <div class="user-avatar" id="userAvatar">K</div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="dash-container">
+        <!-- Lời chào người dùng -->
+        <div class="welcome-box">
+            <h1 class="welcome-title">Xin chào, <span id="userName">Khách</span>! 👋</h1>
+            <p class="welcome-sub">Hôm nay bạn muốn luyện kỹ năng nào?</p>
+        </div>
+
+        <!-- Khung Tiến Độ Học Tập -->
+        <section class="progress-card">
+            <div class="progress-header">
+                <span class="progress-title">Tiến độ của bạn</span>
+                <span class="progress-percent" id="progressPercent">0%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+            </div>
+            <div class="progress-text" id="progressText">0 / 20 bài đã hoàn thành</div>
+        </section>
+
+        <!-- 4 Ô Chức Năng (Xếp hàng ngang 4 cột) -->
+        <section class="features-grid">
+    <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <div class="feature-content">
+            <h3>TÌNH HUỐNG</h3>
+            <p>Học cách xử lý</p>
+            <span class="btn-link">Bắt đầu &rarr;</span>
+        </div>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-content">
+            <h3>PHẢN XẠ</h3>
+            <p>Quyết định trong 5 giây</p>
+            <span class="btn-link">Bắt đầu &rarr;</span>
+        </div>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">🛣️</div>
+        <div class="feature-content">
+            <h3>TUYẾN ĐƯỜNG</h3>
+            <p>Khám phá hành trình đến trường</p>
+            <span class="btn-link">Bắt đầu &rarr;</span>
+        </div>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div class="feature-content">
+            <h3>TIẾN BỘ</h3>
+            <p>Xem kết quả của bạn</p>
+            <span class="btn-link">Bắt đầu &rarr;</span>
+        </div>
+    </div>
+</section>
+
+<!-- Khung Tiếp Tục Luyện Tập Xanh Nhạt Bên Dưới -->
+        <section class="continue-banner">
+            <div class="continue-text">
+                <span class="continue-tag">TIẾP TỤC TỪ NƠI BẠN DỪNG LẠI</span>
+                <h2 id="continueTitle">Quan sát nguy cơ tại khu vực cổng trường</h2>
+                <p id="continueDesc">Luyện một quyết định nhỏ cho hành trình an toàn hơn.</p>
+            </div>
+            <button type="button" class="btn-primary" id="continuePracticeBtn">LUYỆN NGAY &rarr;</button>
+        </section>
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

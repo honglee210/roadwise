@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROADWISE - Tuyến đường của tôi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <link rel="stylesheet" href="route.css">
+</head>
+<body>
+    <header class="rt-header">
+        <div>
+            <h1 class="rt-title">🛣️ TUYẾN ĐƯỜNG CỦA TÔI</h1>
+            <p class="rt-sub">Khám phá những điểm cần lưu ý trên hành trình đến trường.</p>
+        </div>
+        <div class="logo-box" onclick="window.location.href='dashboard.html'" title="Về Dashboard">
+            <img src="logoroadwise.png" alt="ROADWISE" class="logo-img" onerror="this.style.display='none'">
+            <span class="logo-text">ROADWISE</span>
+        </div>
+    </header>
+
+    <main class="rt-main">
+        <!-- Thanh nhập điểm đi / điểm đến -->
+        <form class="rt-search" id="routeForm" autocomplete="off">
+            <div class="rt-field">
+                <span class="rt-ico">🏠</span>
+                <input id="startInput" type="text" placeholder="Điểm xuất phát (gõ địa chỉ rồi nhấn Enter)">
+                <button type="button" class="rt-mini" id="gpsBtn" title="Dùng vị trí hiện tại của tôi">📍</button>
+                <ul class="rt-list" id="startList" hidden></ul>
+            </div>
+            <div class="rt-field">
+                <span class="rt-ico">🏫</span>
+                <input id="endInput" type="text" placeholder="Trường học (gõ tên trường rồi nhấn Enter)">
+                <button type="button" class="rt-mini" id="endSearchBtn" title="Tìm địa điểm">🔍</button>
+                <ul class="rt-list" id="endList" hidden></ul>
+            </div>
+            <button type="submit" class="rt-go" id="goBtn">TẠO TUYẾN ĐƯỜNG</button>
+        </form>
+        <div class="rt-msg" id="msgBar" hidden></div>
+
+        <div class="rt-grid">
+            <section class="rt-mapcard">
+                <div id="map"></div>
+                <div class="rt-legend"><i></i> Hành trình của bạn</div>
+                <div class="rt-alert" id="alertBar" hidden></div>
+                <div class="rt-chip" id="gpsChip" hidden></div>
+                <button type="button" class="rt-loc" id="locBtn" title="Vị trí của tôi" aria-label="Vị trí của tôi">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8.5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>
+                </button>
+            </section>
+
+            <aside class="rt-side">
+                <h2 class="rt-side-title" id="sideTitle">3 điểm cần lưu ý</h2>
+                <div class="rt-summary" id="summary">Nhập điểm xuất phát và trường học để xem tuyến đường.</div>
+                <div id="hazardList"></div>
+                <button type="button" class="rt-track" id="trackBtn">📡 Theo dõi vị trí khi đang đi</button>
+                <p class="rt-note">Các điểm đánh dấu được tính từ tuyến đường thật trên bản đồ OpenStreetMap.</p>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="rt-footer">
+        <span>ROADWISE / AN TOÀN TRÊN MỖI HÀNH TRÌNH</span>
+        <span>THỰC HÀNH / HÀNH TRÌNH ĐẾN TRƯỜNG</span>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="route.js"></script>
+</body>
+</html>

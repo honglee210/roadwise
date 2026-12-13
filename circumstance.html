@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROADWISE - Luyện Tình Huống</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="circumstance.css">
+</head>
+<body>
+
+    <!-- Header điều hướng trên cùng -->
+    <header class="th-header">
+        <button class="btn-back" onclick="window.location.href='dashboard.html'">&larr; Quay lại</button>
+        <div class="th-progress-step" id="thStepText">TÌNH HUỐNG 01 / 10</div>
+        <div class="th-score">⭐ <span id="userScore">0</span> điểm</div>
+    </header>
+
+    <!-- Thân bài học (Chia làm 2 cột: Trái hình ảnh - Phải câu hỏi) -->
+    <main class="th-main-container">
+        <!-- Cột trái: Hình ảnh minh họa & Gợi ý -->
+        <div class="th-left-col" id="thLeftCol">
+            <div class="th-category-tag" id="thCategoryTag">KHU VỰC CỔNG TRƯỜNG</div>
+            
+            <div class="th-image-wrapper">
+                <img id="thImage" src="schoolgatestreet.png" alt="Tình huống giao thông" class="th-img" onerror="this.src='https://via.placeholder.com/600x380?text=T%C3%ACnh+Hu%E1%BB%91ng+Giao+Th%C3%B4ng'">
+            </div>
+
+            <div class="th-hint-card">
+                <span class="hint-icon">👁️</span>
+                <span class="hint-text" id="thHintText">Quan sát phương tiện phía trước và khoảng trống xung quanh trước khi đưa ra quyết định.</span>
+            </div>
+        </div>
+
+        <!-- Cột phải: Khung câu hỏi & Màn hình kết quả -->
+        <div class="th-right-col" id="thRightCol">
+            <div id="questionSection">
+                <div class="th-top-right">
+                    <span class="th-subtext">TÌNH HUỐNG</span>
+                    <div class="card-timer" id="timerCircle">
+                        <span id="timerText">20</span>
+                    </div>
+                </div>
+
+                <h2 class="th-question-title" id="thQuestionTitle"></h2>
+                <p class="th-question-sub">Bạn sẽ làm gì?</p>
+
+                <div class="th-options-list" id="thOptionsList"></div>
+            </div>
+
+            <div id="resultSection" class="result-box-hidden"></div>
+        </div>
+    </main>
+
+    <!-- Bottom Footer bar -->
+    <footer class="th-footer">
+        <div class="footer-left">Mỗi quyết định là một cơ hội để luyện cách xử lý an toàn.</div>
+        <div class="footer-right" id="thFooterCount">01 / 10 tình huống</div>
+    </footer>
+
+    <div class="th-subfooter">
+        <span>ROADWISE / AN TOÀN TRÊN MỖI HÀNH TRÌNH</span>
+        <span id="footerModeText">LUYỆN TẬP / TÌNH HUỐNG</span>
+    </div>
+
+    <script src="circumstance.js"></script>
+</body>
+</html>
