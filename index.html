@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="auth-guard.js"></script>
   <title>ROADWISE - Không chỉ biết luật. Biết cách xử lý.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -275,7 +276,7 @@
         <a href="about.html" class="nav-link" data-free-nav="true">Về dự án</a>
       </nav>
 
-      <a href="progress.html" class="btn-start" data-requires-auth="true" data-next="progress.html">Bắt đầu</a>
+      <a href="dashboard.html" class="btn-start" data-requires-auth="true" data-next="dashboard.html">Bắt đầu</a>
     </div>
   </header>
 
@@ -291,7 +292,7 @@
         <p class="home-sub">
           ROADWISE giúp học sinh rèn luyện khả năng nhận diện và xử lý các tình huống giao thông thông qua mô phỏng tương tác.
         </p>
-        <a href="progress.html" class="btn-primary-lg" id="startExperienceBtn" data-requires-auth="true" data-next="progress.html">
+        <a href="dashboard.html" class="btn-primary-lg" id="startExperienceBtn" data-requires-auth="true" data-next="dashboard.html">
           <span>BẮT ĐẦU TRẢI NGHIỆM</span>
           <span aria-hidden="true">→</span>
         </a>
@@ -335,7 +336,7 @@
           <img src="schoolgatestreet.png" alt="Tình huống giao thông khu vực trường học và ô tô dừng sát lề đường" />
         </div>
 
-        <button type="button" class="preview-prompt" id="samplePromptBtn" data-requires-auth="true" data-next="progress.html">
+        <button type="button" class="preview-prompt" id="samplePromptBtn" data-requires-auth="true" data-next="dashboard.html">
           <span>Bạn sẽ xử lý thế nào?</span>
           <span aria-hidden="true">→</span>
         </button>
@@ -343,7 +344,7 @@
     </section>
 
     <section class="home-pillars" aria-label="Giá trị cốt lõi">
-      <button type="button" class="pillar-card" data-requires-auth="true" data-next="progress.html">
+      <button type="button" class="pillar-card" data-requires-auth="true" data-next="dashboard.html">
         <span class="pillar-icon" aria-hidden="true">🧠</span>
         <div>
           <div class="pillar-title">HIỂU</div>
@@ -351,7 +352,7 @@
         </div>
       </button>
 
-      <button type="button" class="pillar-card" data-requires-auth="true" data-next="progress.html">
+      <button type="button" class="pillar-card" data-requires-auth="true" data-next="dashboard.html">
         <span class="pillar-icon" aria-hidden="true">⚡</span>
         <div>
           <div class="pillar-title">PHẢN XẠ</div>
@@ -359,7 +360,7 @@
         </div>
       </button>
 
-      <button type="button" class="pillar-card" data-requires-auth="true" data-next="progress.html">
+      <button type="button" class="pillar-card" data-requires-auth="true" data-next="dashboard.html">
         <span class="pillar-icon" aria-hidden="true">🚗</span>
         <div>
           <div class="pillar-title">THỰC HÀNH</div>

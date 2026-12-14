@@ -263,22 +263,35 @@
     ROADWISE / AN TOÀN TRÊN MỖI HÀNH TRÌNH
   </footer>
 
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const SESSION_KEY = "roadwise_user_session";
-      const params = new URLSearchParams(window.location.search);
-      const nextTarget = params.get("next") || "progress.html";
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const SESSION_KEY = "roadwise_user_session";
+    const params = new URLSearchParams(window.location.search);
+    const rawNext = params.get("next") || "dashboard.html";
+    const nextTarget = /^[a-z-]+\.html$/.test(rawNext) ? rawNext : "dashboard.html";
 
-      const tabLogin = document.getElementById("tabLogin");
-      const tabRegister = document.getElementById("tabRegister");
-      const authTitle = document.getElementById("authTitle");
-      const authSub = document.getElementById("authSub");
-      const submitBtn = document.getElementById("submitBtn");
-      const authForm = document.getElementById("authForm");
-      const guestBtn = document.getElementById("guestBtn");
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const authTitle = document.getElementById("authTitle");
+    const authSub = document.getElementById("authSub");
+    const authForm = document.getElementById("authForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const guestBtn = document.getElementById("guestBtn");
+    const identityInput = document.getElementById("userIdentity");
 
-      let isRegister = false;
+    let isRegister = false;
 
+    function saveSessionAndGo(sessionObj) {
+      try {
+        localStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
+        localStorage.setItem("roadwise_user", sessionObj.user);
+      } catch (err) {
+        // Bỏ qua nếu trình duyệt chặn storage
+      }
+      window.location.href = nextTarget;
+    }
+
+    if (tabLogin && tabRegister) {
       tabLogin.addEventListener("click", () => {
         isRegister = false;
         tabLogin.classList.add("active");
@@ -296,37 +309,36 @@
         tabLogin.classList.remove("active");
         tabRegister.setAttribute("aria-selected", "true");
         tabLogin.setAttribute("aria-selected", "false");
-        authTitle.textContent = "Tạo tài khoản mới ✨";
-        authSub.textContent = "Đăng ký thông tin để lưu hành trình luyện tập của bạn.";
+        authTitle.textContent = "Đăng ký";
+        authSub.textContent = "Tạo tài khoản ROADWISE mới";
         submitBtn.textContent = "ĐĂNG KÝ →";
       });
+    }
 
+    if (authForm) {
       authForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const identity = document.getElementById("userIdentity").value.trim() || "Người dùng ROADWISE";
-        localStorage.setItem(
-          SESSION_KEY,
-          JSON.stringify({
-            loggedIn: true,
-            role: isRegister ? "registered" : "member",
-            name: identity,
-          })
-        );
-        window.location.href = nextTarget;
+        const name = (identityInput ? identityInput.value : "").trim() || "Khách";
+        saveSessionAndGo({
+          loggedIn: true,
+          role: isRegister ? "registered" : "member",
+          user: name,
+          updatedAt: Date.now()
+        });
       });
+    }
 
+    if (guestBtn) {
       guestBtn.addEventListener("click", () => {
-        localStorage.setItem(
-          SESSION_KEY,
-          JSON.stringify({
-            loggedIn: true,
-            role: "guest",
-            name: "Khách (Guest)",
-          })
-        );
-        window.location.href = nextTarget;
+        saveSessionAndGo({
+          loggedIn: true,
+          role: "guest",
+          user: "Khách",
+          updatedAt: Date.now()
+        });
       });
-    });
-  </script>
+    }
+  });
+</script>
 </body>
 </html>
