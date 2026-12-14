@@ -1,0 +1,150 @@
+/* ================= ROADWISE MOBILE SYNC (<= 768px) ================= */
+@media (max-width: 768px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+    font-size: 15px;
+  }
+
+  /* Chuẩn hóa lề ngoài cho mọi khung nội dung */
+  main,
+  .container,
+  .home-main,
+  .dashboard-container,
+  .game-container,
+  .quiz-wrapper,
+  .auth-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    padding-top: 16px !important;
+    padding-bottom: 28px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    gap: 16px !important;
+  }
+
+  /* Thanh điều hướng gọn, không tràn lề */
+  .navbar-inner,
+  header .navbar-inner,
+  .top-bar,
+  .quiz-header {
+    padding: 12px 14px !important;
+    gap: 10px !important;
+  }
+
+  .brand-name {
+    font-size: 16px !important;
+  }
+
+  .nav-links {
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+  }
+
+  .nav-link {
+    font-size: 12.5px !important;
+    padding: 4px 2px !important;
+  }
+
+  .btn-start,
+  .btn-primary-lg,
+  .btn-outline {
+    padding: 10px 14px !important;
+    font-size: 12.5px !important;
+    border-radius: 10px !important;
+  }
+
+  /* Tiêu đề lớn thu gọn để không chiếm hết màn hình dọc */
+  h1,
+  .home-h1,
+  .hero-title,
+  .auth-heading {
+    font-size: 24px !important;
+    line-height: 1.25 !important;
+    margin-bottom: 10px !important;
+  }
+
+  h2,
+  .section-heading,
+  .preview-title {
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+  }
+
+  p,
+  .home-sub,
+  .hero-desc,
+  .card p,
+  .info-list li {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+  }
+
+  /* Chuyển mọi lưới nhiều cột thành 1 cột dọc đồng bộ */
+  .home-hero,
+  .home-pillars,
+  .grid-2,
+  .grid-3,
+  .cards-grid,
+  .skills-grid,
+  .mode-grid,
+  .dashboard-cards,
+  .scenario-layout,
+  .game-layout,
+  .quiz-layout,
+  .question-grid,
+  .split-layout {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  /* Thẻ card, khung mô phỏng, hộp thông tin gọn gàng */
+  .card,
+  .hero-box,
+  .preview-card,
+  .pillar-card,
+  .demo-panel,
+  .hint-box,
+  .tip-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: auto !important;
+    padding: 16px !important;
+    border-radius: 16px !important;
+  }
+
+  /* Các nút lựa chọn / đáp án dễ bấm và không bị bóp hẹp */
+  .options-list,
+  .answers-list,
+  .demo-options {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .option-btn,
+  .answer-card,
+  .demo-option-btn {
+    width: 100% !important;
+    padding: 13px 14px !important;
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+    text-align: left !important;
+    white-space: normal !important;
+  }
+
+  /* Footer xếp gọn */
+  .footer,
+  .auth-footer {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    padding: 14px !important;
+    font-size: 11px !important;
+  }
+}

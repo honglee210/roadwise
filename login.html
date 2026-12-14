@@ -1,120 +1,332 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ROADWISE - Xác thực tài khoản</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="login.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROADWISE - Đăng nhập / Đăng ký</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="mobile-sync.css" />
+  <style>
+    :root {
+      --bg: #f6f9fd;
+      --card: #ffffff;
+      --primary: #1d63eb;
+      --primary-hover: #1752c6;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --tab-bg: #eef2f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 16px 20px;
+    }
+
+    .auth-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(29, 99, 235, 0.25);
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid #edf2f7;
+      border-radius: 22px;
+      padding: 26px 28px 28px;
+      box-shadow: 0 12px 34px rgba(15, 23, 42, 0.05);
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--tab-bg);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .auth-heading {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .auth-sub {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 7px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--primary);
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(29, 99, 235, 0.25);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .divider {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 14px 0;
+    }
+
+    .guest-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      background: var(--card);
+      color: #1e293b;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .guest-btn:hover {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .auth-footer {
+      margin-top: 28px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
-
-    <div class="auth-container">
-        <!-- Logo -->
-        <div class="auth-brand" onclick="window.location.href='index.html'" style="cursor: pointer;">
-            <img src="logoroadwise.png" alt="ROADWISE" class="logo-img" onerror="this.style.display='none'">
-            <span class="brand-text">ROADWISE</span>
-        </div>
-
-        <div class="auth-box">
-            <!-- Tabs chuyển đổi -->
-            <div class="auth-tabs">
-                <button id="loginTab" class="tab-btn active" onclick="switchTab('login')">Đăng nhập</button>
-                <button id="registerTab" class="tab-btn" onclick="switchTab('register')">Đăng ký</button>
-            </div>
-
-            <!-- FORM ĐĂNG NHẬP -->
-            <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
-                <h2>Chào mừng trở lại! 👋</h2>
-                <p class="form-desc">Nhập tài khoản để hiển thị đúng danh tính của bạn.</p>
-
-                <div class="input-group">
-                    <label>Họ và tên hoặc Email</label>
-                    <input type="text" id="loginName" placeholder="Ví dụ: Võ Thị Hồng Lê" required>
-                </div>
-
-                <div class="input-group">
-                    <label>Mật khẩu</label>
-                    <input type="password" placeholder="••••••••" required>
-                </div>
-
-                <button type="submit" class="btn-submit">ĐĂNG NHẬP &rarr;</button>
-            </form>
-
-            <!-- FORM ĐĂNG KÝ -->
-            <form id="registerForm" class="auth-form" style="display: none;" onsubmit="handleRegister(event)">
-                <h2>Tạo tài khoản mới 🚀</h2>
-                <p class="form-desc">Đăng ký để lưu lại tiến độ học tập cá nhân.</p>
-
-                <div class="input-group">
-                    <label>Họ và tên</label>
-                    <input type="text" id="regName" placeholder="Ví dụ: Võ Thị Hồng Lê" required>
-                </div>
-
-                <div class="input-group">
-                    <label>Email</label>
-                    <input type="email" placeholder="Nhập email của bạn..." required>
-                </div>
-
-                <div class="input-group">
-                    <label>Mật khẩu</label>
-                    <input type="password" placeholder="Tạo mật khẩu..." required>
-                </div>
-
-                <button type="submit" class="btn-submit">ĐĂNG KÝ &rarr;</button>
-            </form>
-
-            <!-- NÚT CHẾ ĐỘ KHÁCH -->
-            <div class="guest-divider"><span>Hoặc</span></div>
-            <button type="button" class="btn-guest" onclick="continueAsGuest()">
-                👤 Tiếp tục với tư cách Khách (Guest)
-            </button>
-        </div>
-
-        <div class="auth-footer">ROADWISE / AN TOÀN TRÊN MỖI HÀNH TRÌNH</div>
+  <div style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+    <div class="auth-top">
+      <span class="brand-icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M7 3L4 21" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M17 3L20 21" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M12 5V8M12 11V14M12 17V20" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-name">ROADWISE</span>
     </div>
 
-    <script>
-        function switchTab(type) {
-            const loginTab = document.getElementById('loginTab');
-            const registerTab = document.getElementById('registerTab');
-            const loginForm = document.getElementById('loginForm');
-            const registerForm = document.getElementById('registerForm');
+    <div class="auth-card">
+      <div class="mode-switch" role="tablist">
+        <button type="button" class="mode-btn active" id="tabLogin" role="tab" aria-selected="true">Đăng nhập</button>
+        <button type="button" class="mode-btn" id="tabRegister" role="tab" aria-selected="false">Đăng ký</button>
+      </div>
 
-            if (type === 'login') {
-                loginTab.classList.add('active');
-                registerTab.classList.remove('active');
-                loginForm.style.display = 'block';
-                registerForm.style.display = 'none';
-            } else {
-                registerTab.classList.add('active');
-                loginTab.classList.remove('active');
-                registerForm.style.display = 'block';
-                loginForm.style.display = 'none';
-            }
-        }
+      <h1 class="auth-heading" id="authTitle">Chào mừng trở lại! 👋</h1>
+      <p class="auth-sub" id="authSub">Nhập tài khoản để hiển thị đúng danh tính của bạn.</p>
 
-        // Xử lý Đăng nhập -> Lưu tên thật vào localStorage
-        function handleLogin(event) {
-            event.preventDefault();
-            const name = document.getElementById('loginName').value;
-            localStorage.setItem('roadwise_user', name);
-            window.location.href = 'vehicles.html';
-        }
+      <form id="authForm">
+        <div class="form-group">
+          <label class="form-label" for="userIdentity">Họ và tên hoặc Email</label>
+          <input
+            type="text"
+            id="userIdentity"
+            class="form-input"
+            placeholder="Ví dụ: Võ Thị Hồng Lê"
+          />
+        </div>
 
-        // Xử lý Đăng ký -> Lưu tên thật vào localStorage
-        function handleRegister(event) {
-            event.preventDefault();
-            const name = document.getElementById('regName').value;
-            localStorage.setItem('roadwise_user', name);
-            window.location.href = 'vehicles.html';
-        }
+        <div class="form-group">
+          <label class="form-label" for="userPassword">Mật khẩu</label>
+          <input
+            type="password"
+            id="userPassword"
+            class="form-input"
+            placeholder="••••••••••"
+          />
+        </div>
 
-        // Xử lý Chế độ Khách
-        function continueAsGuest() {
-            localStorage.setItem('roadwise_user', 'Khách');
-            window.location.href = 'vehicles.html';
-        }
-    </script>
+        <button type="submit" class="submit-btn" id="submitBtn">ĐĂNG NHẬP →</button>
+      </form>
+
+      <div class="divider">Hoặc</div>
+
+      <button type="button" class="guest-btn" id="guestBtn">
+        <span>👤</span>
+        <span>Tiếp tục với tư cách Khách (Guest)</span>
+      </button>
+    </div>
+  </div>
+
+  <footer class="auth-footer">
+    ROADWISE / AN TOÀN TRÊN MỖI HÀNH TRÌNH
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const SESSION_KEY = "roadwise_user_session";
+      const params = new URLSearchParams(window.location.search);
+      const nextTarget = params.get("next") || "progress.html";
+
+      const tabLogin = document.getElementById("tabLogin");
+      const tabRegister = document.getElementById("tabRegister");
+      const authTitle = document.getElementById("authTitle");
+      const authSub = document.getElementById("authSub");
+      const submitBtn = document.getElementById("submitBtn");
+      const authForm = document.getElementById("authForm");
+      const guestBtn = document.getElementById("guestBtn");
+
+      let isRegister = false;
+
+      tabLogin.addEventListener("click", () => {
+        isRegister = false;
+        tabLogin.classList.add("active");
+        tabRegister.classList.remove("active");
+        tabLogin.setAttribute("aria-selected", "true");
+        tabRegister.setAttribute("aria-selected", "false");
+        authTitle.textContent = "Chào mừng trở lại! 👋";
+        authSub.textContent = "Nhập tài khoản để hiển thị đúng danh tính của bạn.";
+        submitBtn.textContent = "ĐĂNG NHẬP →";
+      });
+
+      tabRegister.addEventListener("click", () => {
+        isRegister = true;
+        tabRegister.classList.add("active");
+        tabLogin.classList.remove("active");
+        tabRegister.setAttribute("aria-selected", "true");
+        tabLogin.setAttribute("aria-selected", "false");
+        authTitle.textContent = "Tạo tài khoản mới ✨";
+        authSub.textContent = "Đăng ký thông tin để lưu hành trình luyện tập của bạn.";
+        submitBtn.textContent = "ĐĂNG KÝ →";
+      });
+
+      authForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const identity = document.getElementById("userIdentity").value.trim() || "Người dùng ROADWISE";
+        localStorage.setItem(
+          SESSION_KEY,
+          JSON.stringify({
+            loggedIn: true,
+            role: isRegister ? "registered" : "member",
+            name: identity,
+          })
+        );
+        window.location.href = nextTarget;
+      });
+
+      guestBtn.addEventListener("click", () => {
+        localStorage.setItem(
+          SESSION_KEY,
+          JSON.stringify({
+            loggedIn: true,
+            role: "guest",
+            name: "Khách (Guest)",
+          })
+        );
+        window.location.href = nextTarget;
+      });
+    });
+  </script>
 </body>
 </html>

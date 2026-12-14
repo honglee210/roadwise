@@ -1,30 +1,50 @@
-function selectVehicle(element) {
-    document.querySelectorAll('.vehicle-card').forEach(card => {
-        card.classList.remove('selected');
-    });
-    element.classList.add('selected');
+document.addEventListener("DOMContentLoaded", () => {
+  const LOGIN_PAGE = "login.html";
+  const SESSION_KEY = "roadwise_user_session";
 
-    const btn = document.getElementById('nextBtn');
-    btn.classList.remove('disabled');
-    btn.classList.add('active');
-}
+  // 3 trang thông tin mở thẳng tự do, không bị chặn sang login.html
+  const freePages = ["intro.html", "how-it-works.html", "about.html", "index.html"];
 
-function goToNextStep() {
-    const btn = document.getElementById('nextBtn');
-    // Nếu nút đã được kích hoạt (đã chọn phương tiện) thì mới cho chuyển trang
-    if (btn.classList.contains('active')) {
-        window.location.href = 'step2.html'; // Tên file trang tiếp theo của bạn
+  function hasSession() {
+    try {
+      const raw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
+      if (!raw) return false;
+      const data = JSON.parse(raw);
+      return Boolean(data && (data.loggedIn || data.role === "guest"));
+    } catch {
+      return false;
     }
-}
-function checkAuthAndStart() {
-    // Kiểm tra xem người dùng đã đăng nhập hoặc chọn chế độ khách chưa
-    const currentUser = localStorage.getItem('roadwise_user');
-    
-    if (currentUser) {
-        // Nếu đã có danh tính -> Vào thẳng dashboard
-        window.location.href = 'dashboard.html';
-    } else {
-        // Nếu chưa -> Bắt buộc chuyển sang trang Đăng nhập / Đăng ký / Chọn chế độ khách
-        window.location.href = 'login.html';
-    }
-}
+  }
+
+  // Nếu có đoạn code cũ nào bắt tất cả link/nút nhảy qua login.html, đoạn này sẽ xử lý chuẩn:
+  // - Link tới intro.html, how-it-works.html, about.html, index.html -> đi thẳng, không chặn
+  // - Các nút/link khác (Bắt đầu, Bắt đầu trải nghiệm, thẻ tình huống...) -> chưa có session thì sang login.html
+  document.addEventListener(
+    "click",
+    (e) => {
+      const target = e.target.closest("a, button");
+      if (!target) return;
+
+      const text = (target.textContent || "").trim().toLowerCase();
+      const href = (target.getAttribute("href") || "").trim();
+
+      const isFreeMenu =
+        freePages.some((page) => href.endsWith(page)) ||
+        text.includes("giới thiệu") ||
+        text.includes("cách hoạt động") ||
+        text.includes("về dự án");
+
+      if (isFreeMenu) {
+        return; // Cho qua tự do, không nhảy sang login.html
+      }
+
+      if (!hasSession()) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const nextUrl = href && !href.startsWith("#") ? href : "progress.html";
+        window.location.href = `${LOGIN_PAGE}?next=${encodeURIComponent(nextUrl)}`;
+      }
+    },
+    true
+  );
+});

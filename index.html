@@ -1,99 +1,380 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ROADWISE - An toàn trên mỗi hành trình</title>
-    <!-- Import Font Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROADWISE - Không chỉ biết luật. Biết cách xử lý.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="pages.css" />
+  <link rel="stylesheet" href="mobile-sync.css" />
+  <style>
+    .home-main {
+      flex: 1;
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 42px 28px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 44px;
+    }
+
+    .home-hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .hero-kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .home-h1 {
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--text-dark);
+      margin-bottom: 18px;
+    }
+
+    .home-sub {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary-lg {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 15px 26px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(29, 99, 235, 0.25);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary-lg:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 24px 24px 20px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .preview-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .preview-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .timer-ring {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .scene-img-wrap {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #e5ebf2;
+      margin-bottom: 14px;
+      line-height: 0;
+    }
+
+    .scene-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .preview-prompt {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 4px 2px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    .preview-prompt span:last-child {
+      color: var(--primary);
+      font-size: 16px;
+    }
+
+    .home-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: #cbdcf7;
+    }
+
+    .pillar-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .pillar-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      margin-bottom: 2px;
+    }
+
+    .pillar-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .home-hero {
+        grid-template-columns: 1fr;
+      }
+
+      .home-h1 {
+        font-size: 38px;
+      }
+
+      .home-pillars {
+        grid-template-columns: 1fr;
+      }
+    }
+.timer-ring {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.timer-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.timer-ring span {
+  position: relative;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #1d63eb;
+  line-height: 1;
+}
+
+  </style>
 </head>
 <body>
+  <!-- Header -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand" data-free-nav="true">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M7 3L4 21" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M17 3L20 21" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M12 5V8M12 11V14M12 17V20" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">ROADWISE</span>
+      </a>
 
-    <!-- Header Navigation -->
-    <header class="header">
-        <div class="logo-box" onclick="window.location.href='login.html'">
-            <img src="logoroadwise.png" alt="ROADWISE" class="logo-img" onerror="this.style.display='none'">
-            <span class="logo-text">ROADWISE</span>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="intro.html" class="nav-link" data-free-nav="true">Giới thiệu</a>
+        <a href="how-it-works.html" class="nav-link" data-free-nav="true">Cách hoạt động</a>
+        <a href="about.html" class="nav-link" data-free-nav="true">Về dự án</a>
+      </nav>
+
+      <a href="progress.html" class="btn-start" data-requires-auth="true" data-next="progress.html">Bắt đầu</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="home-main">
+    <section class="home-hero">
+      <div>
+        <div class="hero-kicker">HỌC TỪ TÌNH HUỐNG. TỰ TIN TRÊN ĐƯỜNG.</div>
+        <h1 class="home-h1">
+          Không chỉ biết luật.<br />
+          Biết cách xử lý.
+        </h1>
+        <p class="home-sub">
+          ROADWISE giúp học sinh rèn luyện khả năng nhận diện và xử lý các tình huống giao thông thông qua mô phỏng tương tác.
+        </p>
+        <a href="progress.html" class="btn-primary-lg" id="startExperienceBtn" data-requires-auth="true" data-next="progress.html">
+          <span>BẮT ĐẦU TRẢI NGHIỆM</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="preview-card">
+        <div class="preview-top">
+          <div>
+            <div class="preview-tag">THỬ MỘT TÌNH HUỐNG</div>
+            <div class="preview-title">5 giây để quyết định</div>
+          </div>
+          <div class="timer-ring" aria-label="5 giây">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <!-- Nền vòng tròn xám nhạt -->
+    <circle
+      cx="24"
+      cy="24"
+      r="19"
+      fill="none"
+      stroke="#e2e8f0"
+      stroke-width="5.5"
+    />
+    <!-- Cung tiến độ xanh dương -->
+    <circle
+      cx="24"
+      cy="24"
+      r="19"
+      fill="none"
+      stroke="#1d63eb"
+      stroke-width="5.5"
+      stroke-dasharray="119.38"
+      stroke-dashoffset="22"
+      stroke-linecap="butt"
+    />
+  </svg>
+  <span>05</span>
+</div>
         </div>
-        <nav class="nav-menu">
-            <a href="#" onclick="window.location.href='login.html'">Giới thiệu</a>
-            <a href="#" onclick="window.location.href='login.html'">Cách hoạt động</a>
-            <a href="#" onclick="window.location.href='login.html'">Về dự án</a>
-        </nav>
-        <button class="btn-primary" onclick="window.location.href='login.html'">Bắt đầu</button>
-    </header>
 
-    <!-- Main Content Container -->
-    <main class="hero-container">
-        <!-- Cột Trái: Tiêu đề & Giới thiệu -->
-        <div class="hero-left">
-            <p class="hero-tag">HỌC TỪ TÌNH HUỐNG. TỰ TIN TRÊN ĐƯỜNG.</p>
-            <h1 class="hero-title">Không chỉ biết luật.<br>Biết cách xử lý.</h1>
-            <p class="hero-desc">
-                ROADWISE giúp học sinh rèn luyện khả năng nhận diện và xử lý các tình huống giao thông thông qua mô phỏng tương tác.
-            </p>
-            <div class="hero-actions">
-                <button class="btn-primary btn-large" onclick="window.location.href='login.html'">
-                    BẮT ĐẦU TRẢI NGHIỆM &rarr;
-                </button>
-            </div>
+        <div class="scene-img-wrap">
+          <img src="schoolgatestreet.png" alt="Tình huống giao thông khu vực trường học và ô tô dừng sát lề đường" />
         </div>
 
-        <!-- Cột Phải: Khung Mô Phỏng Tình Huống -->
-        <div class="hero-right" onclick="window.location.href='login.html'">
-            <div class="card-box">
-                <div class="card-head">
-                    <div>
-                        <span class="card-subtitle">THỬ MỘT TÌNH HUỐNG</span>
-                        <h3 class="card-title">5 giây để quyết định</h3>
-                    </div>
-                    <div class="card-timer"><span>05</span></div>
-                </div>
-                <div class="card-media">
-                    <img src="schoolgatestreet.png" alt="Ô tô dừng sát lề đường" class="sim-img">
-                </div>
-
-                <div class="card-foot">
-                    <span>Bạn sẽ xử lý thế nào?</span>
-                    <span class="arrow-icon">&rarr;</span>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <!-- 3 Thẻ Ô Tính Năng Trắng Bo Góc Bên Dưới -->
-    <section class="features-container">
-        <div class="feature-card" onclick="window.location.href='login.html'">
-            <div class="feature-icon">🧠</div>
-            <div class="feature-text">
-                <h4>HIỂU</h4>
-                <p>Học qua tình huống</p>
-            </div>
-        </div>
-
-        <div class="feature-card" onclick="window.location.href='login.html'">
-            <div class="feature-icon">⚡</div>
-            <div class="feature-text">
-                <h4>PHẢN XẠ</h4>
-                <p>Ra quyết định trong thời gian thực</p>
-            </div>
-        </div>
-
-        <div class="feature-card" onclick="window.location.href='login.html'">
-            <div class="feature-icon">🚗</div>
-            <div class="feature-text">
-                <h4>THỰC HÀNH</h4>
-                <p>Gắn với hành trình đến trường</p>
-            </div>
-        </div>
+        <button type="button" class="preview-prompt" id="samplePromptBtn" data-requires-auth="true" data-next="progress.html">
+          <span>Bạn sẽ xử lý thế nào?</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer-bar">
-        <span>ROADWISE / AN TOÀN TRÊN MỖI HÀNH TRÌNH</span>
-        <span onclick="window.location.href='login.html'" style="cursor: pointer;">BẮT ĐẦU HÀNH TRÌNH</span>
-    </footer>
+    <section class="home-pillars" aria-label="Giá trị cốt lõi">
+      <button type="button" class="pillar-card" data-requires-auth="true" data-next="progress.html">
+        <span class="pillar-icon" aria-hidden="true">🧠</span>
+        <div>
+          <div class="pillar-title">HIỂU</div>
+          <div class="pillar-desc">Học qua tình huống</div>
+        </div>
+      </button>
 
+      <button type="button" class="pillar-card" data-requires-auth="true" data-next="progress.html">
+        <span class="pillar-icon" aria-hidden="true">⚡</span>
+        <div>
+          <div class="pillar-title">PHẢN XẠ</div>
+          <div class="pillar-desc">Ra quyết định trong thời gian thực</div>
+        </div>
+      </button>
+
+      <button type="button" class="pillar-card" data-requires-auth="true" data-next="progress.html">
+        <span class="pillar-icon" aria-hidden="true">🚗</span>
+        <div>
+          <div class="pillar-title">THỰC HÀNH</div>
+          <div class="pillar-desc">Gắn với hành trình đến trường</div>
+        </div>
+      </button>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span>ROADWISE / AN TOÀN TRÊN MỖI HÀNH TRÌNH</span>
+    <span>BẮT ĐẦU HÀNH TRÌNH</span>
+  </footer>
+
+  <script src="index.js"></script>
 </body>
 </html>
